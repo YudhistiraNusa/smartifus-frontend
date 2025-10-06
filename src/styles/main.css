@@ -1,0 +1,306 @@
+/* SMARTIFUS - Main Stylesheet */
+:root {
+    --primary: #2196F3;
+    --primary-dark: #1976D2;
+    --secondary: #03A9F4;
+    --danger: #f44336;
+    --warning: #ff9800;
+    --success: #4CAF50;
+    --dark: #333;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --border: #dee2e6;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--primary-dark);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+header p {
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+/* Dashboard Grid */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Card Styles */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Current Weight Card */
+.current-weight {
+    text-align: center;
+    grid-column: span 1;
+}
+
+.weight-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.weight-value.normal {
+    color: var(--success);
+}
+
+.weight-value.caution {
+    color: var(--warning);
+}
+
+.weight-value.warning {
+    color: var(--danger);
+    animation: pulse 2s infinite;
+}
+
+.weight-unit {
+    font-size: 1.2rem;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.last-update {
+    font-size: 0.9rem;
+    color: var(--gray);
+    margin-top: 10px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Status Card */
+.status {
+    text-align: center;
+}
+
+.status-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.status-value.normal {
+    background: var(--success);
+    color: white;
+}
+
+.status-value.caution {
+    background: var(--warning);
+    color: white;
+}
+
+.status-value.warning {
+    background: var(--danger);
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+/* Chart Container */
+.chart-container {
+    grid-column: span 2;
+    min-height: 300px;
+}
+
+#weightChart {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+/* Alerts Container */
+.alerts {
+    grid-column: span 2;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.alert-item {
+    padding: 15px;
+    margin: 10px 0;
+    border-left: 4px solid var(--primary);
+    background: var(--light);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.3s ease;
+}
+
+.alert-item.info {
+    border-left-color: var(--primary);
+    background: #e3f2fd;
+}
+
+.alert-item.success {
+    border-left-color: var(--success);
+    background: #e8f5e9;
+}
+
+.alert-item.warning {
+    border-left-color: var(--warning);
+    background: #fff3e0;
+}
+
+.alert-item.error {
+    border-left-color: var(--danger);
+    background: #ffebee;
+}
+
+.alert-time {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Buttons */
+.btn-clear {
+    background: var(--gray);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn-clear:hover {
+    background: #5a6268;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container,
+    .alerts {
+        grid-column: 1;
+    }
+
+    .weight-value {
+        font-size: 2.5rem;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Testing Telegram */
+.testing {
+    text-align: center;
+}
+
+.btn-test {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.btn-test:hover {
+    background: var(--primary-dark);
+}
+/* Testing Telegram */

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTIFUS - Monitoring Infus</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2196F3"/>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💉 SMARTIFUS</h1>
+            <p>Sistem Monitoring Berat Infus Real-time</p>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <div class="card current-weight">
+                    <h2>Berat Terkini</h2>
+                    <div class="weight-value" id="currentWeight">--</div>
+                    <div class="weight-unit">gram</div>
+                    <div class="last-update" id="lastUpdate">-</div>
+                </div>
+
+                <div class="card status">
+                    <h2>Status Infus</h2>
+                    <div class="status-value" id="currentStatus">MENUNGGU DATA</div>
+                </div>
+
+                <div class="card chart-container">
+                    <h2>Riwayat Berat</h2>
+                    <canvas id="weightChart"></canvas>
+                </div>
+
+                <div class="card alerts">
+                    <h2>Log Sistem 
+                        <button onclick="clearLogs()" class="btn-clear">Hapus</button>
+                    </h2>
+                    <!-- Testing Telegram -->
+                     <div class="card testing">
+                        <h2>Testing Manual</h2>
+                        <button onclick="testTelegramAlert()" class="btn-test">Test Kirim Telegram</button>
+                        <button onclick="simulateWeightChange(95)" class="btn-test">Simulasi Berat 95g</button>
+                        <button onclick="simulateWeightChange(150)" class="btn-test">Simulasi Berat 150g</button>
+                    </div>
+                     <!-- Testing Telegram -->
+                    <div id="alertsContainer">
+                        <div class="alert-item info">
+                            <div class="alert-content">Sistem monitoring siap</div>
+                            <div class="alert-time" id="currentTime"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>SMARTIFUS &copy; 2025 - Sistem Monitoring Infus By : Sarapan Telur</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-database.js"></script> -->
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App Scripts -->
+    <script type="module" src="src/config.js"></script>
+    <script type="module" src="src/services/firebase.js"></script>
+    <script type="module" src="src/services/api.js"></script>
+    <script type="module" src="src/app.js"></script>
+
+    <script>
+        // Update waktu real-time
+        function updateTime() {
+            document.getElementById('currentTime').textContent = 
+                new Date().toLocaleTimeString('id-ID');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function clearLogs() {
+            const container = document.getElementById('alertsContainer');
+            if (container) {
+                container.innerHTML = '<div class="alert-item info"><div class="alert-content">Log berhasil dihapus</div><div class="alert-time">' + new Date().toLocaleTimeString('id-ID') + '</div></div>';
+            }
+        }
+    </script>
+</body>
+</html>

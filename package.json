@@ -1,0 +1,26 @@
+{
+  "name": "smartifus-frontend",
+  "version": "1.0.0",
+  "description": "Frontend PWA untuk SMARTIFUS - Sistem Monitoring Berat Infus Real-time",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8080 -c-1",
+    "serve": "python -m http.server 8080"
+  },
+  "keywords": [
+    "smartifus",
+    "monitoring",
+    "infus",
+    "pwa",
+    "firebase",
+    "telegram"
+  ],
+  "author": "YudhistiraNusa",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "firebase": "^12.3.0"
+  }
+}
