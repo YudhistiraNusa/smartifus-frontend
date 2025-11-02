@@ -2,7 +2,7 @@
 // Konfigurasi SMARTIFUS Frontend (ES Module + backward compatible ke window)
 
 export const APP_CONFIG = {
-  BACKEND_URL: "https://smartifus-backend-production.up.railway.app",
+  BACKEND_URL: "https://smartifus-backend.vercel.app",
 
   FIREBASE_CONFIG: {
     apiKey: "AIzaSyBDIRSY2vBMdGK10kGVcj5JYkPOGTI6oGc",

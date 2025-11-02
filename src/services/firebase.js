@@ -34,45 +34,53 @@ class FirebaseService {
     }
 
     setupConnectionMonitoring() {
-        const connectedRef = ref(this.db, ".info/connected");
-
-        onValue(connectedRef, (snap) => {
-            this.isConnected = snap.val() === true;
-
-            if (this.isConnected) {
-                console.log('📡 Firebase: Connected');
-                this.logSystem('Terhubung ke database real-time', 'success');
-            } else {
-                console.log('🔌 Firebase: Disconnected');
-                this.logSystem('Koneksi database terputus', 'warning');
-            }
-        });
+    const connectedRef = ref(this.db, ".info/connected");
+    
+    onValue(connectedRef, (snap) => {
+        this.isConnected = snap.val() === true;
+        
+        if (this.isConnected) {
+            console.log('📡 Firebase: Connected');
+            this.logSystem('Terhubung ke database real-time', 'success');
+        } else {
+            console.log('🔌 Firebase: Disconnected');
+            this.logSystem('Koneksi database terputus', 'warning');
+        }
+    }, (error) => {
+        // TAMBAHKAN ERROR HANDLING
+        console.error('❌ Firebase connection error:', error);
+        this.logSystem('Error koneksi Firebase: ' + error.message, 'error');
+        this.isConnected = false;
+    });
     }
 
-    // Listen untuk perubahan data berat infus
     startWeightMonitoring(callback) {
-        if (!this.db) {
-            console.error('Firebase not initialized');
-            return;
+    if (!this.db) {
+        console.error('Firebase not initialized');
+        return;
+    }
+
+    this.weightRef = ref(this.db, 'infus/berat'); // Path ke data berat infus
+    
+    console.log('🎯 Monitoring path: infusionWeight');
+    
+    onValue(this.weightRef, (snapshot) => {
+        const weight = snapshot.val();
+        const timestamp = new Date().toLocaleString('id-ID');
+        
+        console.log('📦 Raw data from Firebase:', snapshot.val());
+        console.log('📊 Snapshot exists:', snapshot.exists());
+        
+        if (weight !== null) {
+            console.log(`📊 Weight update: ${weight}g`);
+            callback(parseFloat(weight), timestamp);
+        } else {
+            console.log('📊 No weight data available');
+            this.logSystem('Data berat tidak tersedia', 'warning');
         }
-
-        this.weightRef = ref(this.db, 'infusionWeight');
-
-        onValue(this.weightRef, (snapshot) => {
-            const weight = snapshot.val();
-            const timestamp = new Date().toLocaleString('id-ID');
-
-            if (weight !== null) {
-                console.log(`📊 Weight update: ${weight}g`);
-                callback(parseFloat(weight), timestamp);
-            } else {
-                console.log('📊 No weight data available');
-                this.logSystem('Data berat tidak tersedia', 'warning');
-            }
-        }, {
-            onlyOnce: false
-        });
-
+    }, {
+        onlyOnce: false
+    });
         console.log('👂 Started weight monitoring');
     }
 

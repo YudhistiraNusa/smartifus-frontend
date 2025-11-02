@@ -1,5 +1,6 @@
 {
   "name": "smartifus-frontend",
+  "type": "module",
   "version": "1.0.0",
   "description": "Frontend PWA untuk SMARTIFUS - Sistem Monitoring Berat Infus Real-time",
   "main": "index.html",
